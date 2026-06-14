@@ -3,555 +3,573 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>resume-deep-dive v2.0 — 简历深挖优化 Skill 效果演示</title>
+<title>resume-deep-dive · 简历深挖优化 Skill 效果演示</title>
 <style>
   :root {
-    --bg: #f8f9fa;
+    --bg: #f6f7fb;
+    --bg-grad: radial-gradient(1200px 600px at 80% -10%, #eef0ff 0%, transparent 60%),
+                radial-gradient(900px 500px at -10% 10%, #f0fbff 0%, transparent 55%);
     --card: #ffffff;
-    --text: #1a1a2e;
-    --muted: #6b7280;
-    --border: #e5e7eb;
-    --red: #dc2626;
-    --red-bg: #fef2f2;
-    --green: #16a34a;
-    --green-bg: #f0fdf4;
-    --amber: #d97706;
-    --amber-bg: #fffbeb;
-    --blue: #2563eb;
-    --blue-bg: #eff6ff;
-    --purple: #7c3aed;
-    --purple-bg: #f5f3ff;
-    --pipeline: #0ea5e9;
-    --radius: 10px;
-    --shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
-    --shadow-md: 0 4px 6px rgba(0,0,0,.07), 0 2px 4px rgba(0,0,0,.06);
+    --ink: #16182d;
+    --ink-soft: #3a3d57;
+    --muted: #7b809a;
+    --line: #ebedf5;
+    --line-soft: #f2f3f9;
+
+    --indigo: #5b5bf0;
+    --indigo-soft: #eeeefe;
+    --red: #e5484d;
+    --red-soft: #fdeded;
+    --green: #2f9e44;
+    --green-soft: #ebfbee;
+    --amber: #e08a00;
+    --amber-soft: #fff7e6;
+    --sky: #0b87d8;
+    --sky-soft: #e7f5ff;
+    --violet: #7c4dff;
+    --violet-soft: #f3eeff;
+
+    --r-lg: 20px;
+    --r-md: 14px;
+    --r-sm: 10px;
+    --sh-sm: 0 1px 2px rgba(20,24,45,.05), 0 2px 8px rgba(20,24,45,.04);
+    --sh-md: 0 6px 24px rgba(20,24,45,.07), 0 2px 6px rgba(20,24,45,.05);
+    --sh-lg: 0 20px 60px rgba(40,40,120,.14);
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+    font-family: var(--font);
     background: var(--bg);
-    color: var(--text);
-    line-height: 1.7;
+    background-image: var(--bg-grad);
+    background-attachment: fixed;
+    color: var(--ink);
+    line-height: 1.72;
     font-size: 15px;
+    -webkit-font-smoothing: antialiased;
   }
 
-  /* ── Hero ── */
+  /* ───────── Hero ───────── */
   .hero {
-    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    position: relative;
+    background: linear-gradient(135deg, #1b1d3a 0%, #111228 55%, #0b0c1c 100%);
     color: #fff;
-    padding: 48px 24px 40px;
+    padding: 76px 24px 64px;
     text-align: center;
+    overflow: hidden;
   }
-  .hero .badge {
-    display: inline-block;
-    background: rgba(255,255,255,.12);
-    color: #93c5fd;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 4px 14px;
-    border-radius: 99px;
-    margin-bottom: 16px;
-    letter-spacing: .5px;
+  .hero::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(600px 300px at 50% 0%, rgba(91,91,240,.35), transparent 70%);
+    pointer-events: none;
+  }
+  .hero .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.14);
+    color: #c7c9ff;
+    font-size: 12.5px; font-weight: 600; letter-spacing: .6px;
+    padding: 6px 16px; border-radius: 999px; margin-bottom: 22px;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
   }
   .hero h1 {
-    font-size: clamp(24px, 5vw, 40px);
-    font-weight: 800;
-    margin-bottom: 10px;
-    letter-spacing: -.5px;
+    font-size: clamp(30px, 5.2vw, 52px);
+    font-weight: 820; letter-spacing: -1px; line-height: 1.1;
+    margin-bottom: 16px;
+    background: linear-gradient(180deg, #fff 0%, #c9caff 130%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   }
-  .hero p {
-    font-size: 16px;
-    color: #cbd5e1;
-    max-width: 620px;
-    margin: 0 auto;
-  }
+  .hero p { font-size: 17px; color: #b9bcdf; max-width: 640px; margin: 0 auto 8px; }
+  .hero .sub { font-size: 14px; color: #7e82ad; margin-top: 14px; }
 
-  /* ── Container ── */
-  .container {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 32px 20px 64px;
-  }
+  /* ───────── Layout ───────── */
+  .wrap { max-width: 940px; margin: 0 auto; padding: 40px 22px 80px; }
 
-  /* ── Pipeline visual ── */
-  .pipeline {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 28px 0 36px;
-    font-size: 13px;
-    font-weight: 600;
+  /* ───────── Pipeline ───────── */
+  .pipe {
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+    gap: 10px; margin: 6px 0 44px; font-size: 14px; font-weight: 650;
   }
-  .pipeline .step {
-    background: var(--card);
-    border: 2px solid var(--pipeline);
-    color: var(--pipeline);
-    padding: 10px 18px;
-    border-radius: 99px;
-    white-space: nowrap;
+  .pipe .node {
+    background: var(--card); border: 1.5px solid var(--line);
+    padding: 12px 22px; border-radius: 999px; box-shadow: var(--sh-sm);
+    transition: transform .2s, box-shadow .2s, border-color .2s;
   }
-  .pipeline .step.dim { border-color: #d1d5db; color: #9ca3af; }
-  .pipeline .arrow { color: #9ca3af; font-size: 16px; }
+  .pipe .node:hover { transform: translateY(-2px); box-shadow: var(--sh-md); border-color: var(--indigo); color: var(--indigo); }
+  .pipe .sep { color: #c4c7da; font-size: 18px; }
 
-  /* ── Section ── */
-  .section-title {
-    font-size: 20px;
-    font-weight: 700;
-    margin: 40px 0 16px;
-    padding-bottom: 8px;
-    border-bottom: 3px solid var(--border);
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  /* ───────── Section headers ───────── */
+  .sec-head { display: flex; align-items: center; gap: 14px; margin: 52px 0 22px; }
+  .sec-head .num {
+    flex: 0 0 auto; width: 38px; height: 38px; border-radius: 12px;
+    display: grid; place-items: center; font-weight: 800; font-size: 16px; color: #fff;
   }
-  .section-title .icon { font-size: 22px; }
+  .sec-head .num.c { background: linear-gradient(135deg,#0b87d8,#0bb1d8); }
+  .sec-head .num.a { background: linear-gradient(135deg,#7c4dff,#9d5bff); }
+  .sec-head .num.b { background: linear-gradient(135deg,#5b5bf0,#8a5bf0); }
+  .sec-head h2 { font-size: 22px; font-weight: 780; letter-spacing: -.3px; }
+  .sec-head .tag-mode { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 2px; }
 
-  /* ── Cards ── */
+  /* ───────── Cards ───────── */
   .card {
-    background: var(--card);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 24px 28px;
-    margin-bottom: 20px;
-    border: 1px solid var(--border);
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--r-lg); padding: 26px 30px; margin-bottom: 22px;
+    box-shadow: var(--sh-sm);
+    transition: box-shadow .25s, transform .25s;
   }
-  .card h3 { font-size: 17px; margin-bottom: 12px; }
-  .card h4 { font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin: 20px 0 8px; }
+  .card:hover { box-shadow: var(--sh-md); }
+  .card h3 { font-size: 18px; font-weight: 740; margin-bottom: 6px; letter-spacing: -.2px; }
+  .card .origin { color: var(--muted); font-size: 13.5px; font-style: italic; margin-bottom: 16px; line-height: 1.6; }
+  .card h4 { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin: 22px 0 10px; font-weight: 700; }
 
-  /* ── Tables ── */
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 12px 0 18px;
-    font-size: 14px;
-  }
-  th, td {
-    padding: 9px 14px;
-    text-align: left;
-    border-bottom: 1px solid var(--border);
-  }
-  th {
-    background: #f9fafb;
-    font-weight: 600;
-    font-size: 13px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: .5px;
-  }
+  /* ───────── Tables ───────── */
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 14px; }
+  th, td { padding: 11px 15px; text-align: left; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  th { background: #fbfbfe; font-weight: 700; font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; }
   tr:last-child td { border-bottom: none; }
+  tbody tr { transition: background .15s; }
+  tbody tr:hover { background: #fcfcff; }
 
-  /* ── Tags ── */
-  .tag {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: 99px;
-    font-size: 12px;
-    font-weight: 600;
-    margin: 2px 4px 2px 0;
-  }
-  .tag-red { background: var(--red-bg); color: var(--red); }
-  .tag-green { background: var(--green-bg); color: var(--green); }
-  .tag-amber { background: var(--amber-bg); color: var(--amber); }
-  .tag-blue { background: var(--blue-bg); color: var(--blue); }
-  .tag-purple { background: var(--purple-bg); color: var(--purple); }
+  /* ───────── Tags ───────── */
+  .tag { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 12px; font-weight: 650; margin: 2px 4px 2px 0; white-space: nowrap; }
+  .t-red { background: var(--red-soft); color: var(--red); }
+  .t-green { background: var(--green-soft); color: var(--green); }
+  .t-amber { background: var(--amber-soft); color: var(--amber); }
+  .t-sky { background: var(--sky-soft); color: var(--sky); }
+  .t-violet { background: var(--violet-soft); color: var(--violet); }
 
-  /* ── Score ── */
-  .score-big {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--green-bg);
-    color: var(--green);
-    font-size: 28px;
-    font-weight: 800;
-    padding: 8px 20px;
-    border-radius: var(--radius);
-    margin: 8px 0;
+  /* ───────── Score ───────── */
+  .score {
+    display: inline-flex; align-items: baseline; gap: 10px;
+    background: linear-gradient(135deg, var(--green-soft), #f3fdf5);
+    border: 1px solid #cdeed3; color: var(--green);
+    padding: 12px 26px; border-radius: var(--r-md); margin: 10px 0;
   }
+  .score b { font-size: 32px; font-weight: 850; }
+  .score span { font-size: 14px; color: #3a7a44; font-weight: 600; }
 
-  /* ── Callout boxes ── */
-  .callout {
-    border-radius: var(--radius);
-    padding: 16px 20px;
-    margin: 14px 0;
-    font-size: 14px;
-  }
-  .callout-red { background: var(--red-bg); border-left: 4px solid var(--red); }
-  .callout-green { background: var(--green-bg); border-left: 4px solid var(--green); }
-  .callout-amber { background: var(--amber-bg); border-left: 4px solid var(--amber); }
-  .callout-blue { background: var(--blue-bg); border-left: 4px solid var(--blue); }
+  /* ───────── Callouts ───────── */
+  .call { border-radius: var(--r-md); padding: 16px 20px; margin: 12px 0; font-size: 14px; line-height: 1.75; }
+  .call.red { background: var(--red-soft); border-left: 3px solid var(--red); }
+  .call.green { background: var(--green-soft); border-left: 3px solid var(--green); }
+  .call.amber { background: var(--amber-soft); border-left: 3px solid var(--amber); }
+  .call b { font-weight: 750; }
 
-  /* ── Deep-dive card ── */
-  .dimension {
-    border-left: 4px solid var(--purple);
-    background: var(--purple-bg);
-    padding: 14px 18px;
-    margin: 16px 0;
-    border-radius: 0 var(--radius) var(--radius) 0;
-  }
-  .dimension h5 { font-size: 14px; color: var(--purple); margin-bottom: 6px; }
+  /* ───────── Dimension blocks ───────── */
+  .dim { border-left: 3px solid var(--violet); background: linear-gradient(90deg, var(--violet-soft), #faf8ff 60%); padding: 16px 20px; margin: 14px 0; border-radius: 0 var(--r-md) var(--r-md) 0; }
+  .dim h5 { font-size: 12.5px; color: var(--violet); margin-bottom: 8px; font-weight: 750; letter-spacing: .3px; text-transform: uppercase; }
+  .dim p { font-size: 14px; margin: 4px 0; color: var(--ink-soft); }
 
-  .qa-block {
-    margin: 14px 0;
-    padding: 14px 18px;
-    background: #f9fafb;
-    border-radius: var(--radius);
-  }
-  .qa-block .q {
-    font-weight: 700;
-    color: var(--blue);
-    margin-bottom: 6px;
-  }
-  .qa-block .a {
-    color: var(--text);
-    font-size: 14px;
-  }
+  /* ───────── QA ───────── */
+  .qa { margin: 12px 0; padding: 15px 18px; background: #fafafe; border: 1px solid var(--line-soft); border-radius: var(--r-md); }
+  .qa .q { font-weight: 720; color: var(--indigo); margin-bottom: 6px; font-size: 14px; }
+  .qa .a { color: var(--ink-soft); font-size: 13.5px; }
 
-  /* ── Route cards ── */
-  .route-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 16px;
-    margin: 16px 0;
-  }
-  .route-card {
-    background: var(--card);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 20px 22px;
-    border-top: 4px solid var(--blue);
-  }
-  .route-card.fatal { border-top-color: var(--red); }
-  .route-card.important { border-top-color: var(--amber); }
+  /* ───────── Before/After ───────── */
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  @media (max-width: 640px) { .ba { grid-template-columns: 1fr; } }
+  .ba .col { border-radius: var(--r-md); padding: 14px 16px; font-size: 13.5px; line-height: 1.7; }
+  .ba .bad { background: var(--red-soft); border: 1px solid #f5d0d2; }
+  .ba .good { background: var(--green-soft); border: 1px solid #cdeed3; }
+  .ba .lbl { font-size: 11.5px; font-weight: 750; letter-spacing: .5px; text-transform: uppercase; margin-bottom: 6px; }
+  .ba .bad .lbl { color: var(--red); }
+  .ba .good .lbl { color: var(--green); }
 
-  .highlight { color: var(--red); }
-  .good { color: var(--green); }
-  .star { color: var(--amber); font-weight: 700; }
+  /* ───────── Route cards ───────── */
+  .routes { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 18px; margin: 16px 0; }
+  .route { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 22px 24px; box-shadow: var(--sh-sm); position: relative; overflow: hidden; }
+  .route::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+  .route.fatal::before { background: linear-gradient(90deg, var(--red), #ff7a7e); }
+  .route.imp::before { background: linear-gradient(90deg, var(--amber), #ffc14d); }
+  .route h3 { font-size: 16px; margin-bottom: 4px; }
+  .route .meta { color: var(--muted); font-size: 12.5px; margin-bottom: 12px; }
+  .route .step { font-size: 13px; margin: 5px 0; color: var(--ink-soft); }
+  .route .step b { color: var(--ink); }
+  .route .flash { margin-top: 12px; font-size: 12.5px; padding: 8px 12px; border-radius: var(--r-sm); }
+  .route.fatal .flash { background: var(--red-soft); color: var(--red); }
+  .route.imp .flash { background: var(--amber-soft); color: var(--amber); }
 
-  /* ── Footer ── */
-  .footer {
-    text-align: center;
-    color: var(--muted);
-    font-size: 13px;
-    padding: 40px 0 16px;
+  .hr { border: none; border-top: 1px solid var(--line); margin: 14px 0; }
+  .star { color: var(--amber); letter-spacing: -1px; }
+  .em-red { color: var(--red); font-weight: 650; }
+  .em-green { color: var(--green); font-weight: 650; }
+
+  /* ───────── Footer ───────── */
+  .foot { text-align: center; color: var(--muted); font-size: 13px; padding: 48px 20px 20px; }
+  .foot b { color: var(--ink-soft); }
+
+  /* ═════════ Presentation mode ═════════ */
+  .ctrl {
+    position: fixed; right: 22px; bottom: 22px; z-index: 50;
+    display: flex; gap: 10px; align-items: center;
   }
+  .btn {
+    background: var(--indigo); color: #fff; border: none; cursor: pointer;
+    font-family: var(--font); font-weight: 650; font-size: 14px;
+    padding: 12px 20px; border-radius: 999px; box-shadow: var(--sh-md);
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: transform .18s, box-shadow .18s, background .18s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: var(--sh-lg); background: #4a4ae0; }
+  .btn.ghost { background: #fff; color: var(--ink-soft); border: 1px solid var(--line); }
+  .btn.ghost:hover { background: #fff; color: var(--indigo); }
+
+  body.presenting { overflow: hidden; }
+  body.presenting .wrap > .sec-head,
+  body.presenting .hero,
+  body.presenting .pipe { /* still used as scenes; handled below */ }
+
+  /* stage overlay */
+  #stage {
+    position: fixed; inset: 0; z-index: 40; display: none;
+    background: var(--bg); background-image: var(--bg-grad); background-attachment: fixed;
+  }
+  body.presenting #stage { display: block; }
+  #stageInner {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    padding: 56px 40px 72px;
+  }
+  .scene {
+    width: 100%; max-width: 880px; max-height: 100%; overflow-y: auto;
+    opacity: 0; transform: translateY(18px) scale(.985);
+    transition: opacity .45s ease, transform .45s ease;
+  }
+  .scene.show { opacity: 1; transform: none; }
+  .scene::-webkit-scrollbar { width: 8px; }
+  .scene::-webkit-scrollbar-thumb { background: #d8dae8; border-radius: 8px; }
+
+  /* big scene title for cover */
+  .cover { text-align: center; }
+  .cover h1 { font-size: clamp(34px, 6vw, 64px); font-weight: 850; letter-spacing: -1.5px; line-height: 1.08; margin-bottom: 18px;
+    background: linear-gradient(135deg,#16182d,#5b5bf0); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+  .cover p { font-size: 19px; color: var(--muted); max-width: 620px; margin: 0 auto; }
+  .cover .pipe { margin-top: 40px; }
+
+  /* progress */
+  #bar { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg,#5b5bf0,#9d5bff); z-index: 60; width: 0; transition: width .4s ease; display: none; }
+  body.presenting #bar { display: block; }
+  #dots { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 50; display: none; gap: 8px; }
+  body.presenting #dots { display: flex; }
+  #dots i { width: 8px; height: 8px; border-radius: 50%; background: #cfd2e6; cursor: pointer; transition: background .2s, transform .2s; }
+  #dots i.on { background: var(--indigo); transform: scale(1.35); }
+  #hint { position: fixed; bottom: 24px; left: 26px; z-index: 50; font-size: 12.5px; color: var(--muted); display: none; }
+  body.presenting #hint { display: block; }
+  #counter { position: fixed; top: 18px; right: 24px; z-index: 50; font-size: 13px; font-weight: 650; color: var(--muted); display: none; }
+  body.presenting #counter { display: block; }
 </style>
 </head>
 <body>
 
-<!-- ═══════════ HERO ═══════════ -->
-<div class="hero">
-  <div class="badge">Claude Code Skill · v2.0</div>
-  <h1>📋 resume-deep-dive</h1>
-  <p>你真的了解你的简历吗？—— 把简历每一句话变成面试武器，发现知识盲区时自动生成最短学习路线。</p>
-</div>
+<div id="bar"></div>
 
-<div class="container">
+<!-- ════════ HERO ════════ -->
+<header class="hero" data-scene>
+  <span class="eyebrow">◆ Claude Code Skill · v2.0</span>
+  <h1>简历深挖优化</h1>
+  <p>把简历的每一句话，变成面试武器。</p>
+  <p class="sub">全景诊断 · 逐句五维深挖 · 最短学习路线 — 一份简历，三层分析</p>
+</header>
 
-<!-- ═══════════ PIPELINE ═══════════ -->
-<div class="pipeline">
-  <span class="step">🎯 行业定向</span>
-  <span class="arrow">→</span>
-  <span class="step">📊 全景诊断</span>
-  <span class="arrow">→</span>
-  <span class="step">🔍 五维深挖</span>
-  <span class="arrow">→</span>
-  <span class="step">🗺️ 学习路线</span>
-</div>
+<div class="wrap">
 
-<!-- ═══════════ JOB PROFILE ═══════════ -->
-<div class="card">
-  <h3>🎯 求职画像</h3>
-  <table>
-    <tr><th>目标行业</th><td>互联网</td><th>目标岗位</th><td>AI 应用开发</td></tr>
-    <tr><th>目标公司</th><td>创业公司</td><th>求职阶段</th><td>实习（可4个月+，每周5天）</td></tr>
-  </table>
-</div>
-
-<!-- ═══════════ MODE C: DIAGNOSTIC ═══════════ -->
-<div class="section-title"><span class="icon">📊</span> 模式 C：简历全景诊断报告</div>
-
-<div class="card">
-  <h3>一、整体结构评分</h3>
-  <table>
-    <tr><th>维度</th><th>得分</th><th>说明</th></tr>
-    <tr><td>模块完整性</td><td>4/5</td><td>五模块齐全；缺独立「求职意向」模块；Portfolio 链接为空</td></tr>
-    <tr><td>模块顺序</td><td>5/5</td><td>教育→技能→项目→实习→评价，对互联网实习岗顺序合理</td></tr>
-    <tr><td>篇幅控制</td><td>4/5</td><td>单页简历内容充实；个人评价段落略长（6行→可压至2-3行）</td></tr>
-    <tr><td>视觉可读性</td><td>4/5</td><td>分节清晰；但实习经历用「参与」「协助」开头，3秒扫读看不到核心贡献</td></tr>
-  </table>
-  <div class="score-big">综合得分：17 / 20</div>
-</div>
-
-<div class="card">
-  <h3>二、ATS 兼容性检查</h3>
-  <p>✅ <strong>格式风险</strong>：纯文本，无表格/图片/特殊符号 — ATS 友好</p>
-  <p>⚠️ <strong>关键词缺失</strong>：Python 在课程中出现但技能列表没提；缺少 RESTful API / WebSocket / CI/CD / 单元测试</p>
-  <p>🔴 <strong>动词质量</strong>：「参与」(1次)、「协助」(2次) 占实习段落 60%</p>
-</div>
-
-<div class="card">
-  <h3>三、亮点与硬伤</h3>
-  <div class="callout callout-green">
-    <strong>🟢 亮点</strong><br>
-    1. ScreenAI 项目含金量高 — Prompt 路由 + Manifest V3 工程难题 + 首响应优化 50%<br>
-    2. Skills 体系展示工程化思维 — 「将 AI 工作流封装为可复用资产」<br>
-    3. 实习经历极其对口 — AI 应用 + 物联网交叉经验<br>
-    4. 多模态实际经验 — GPT-4V / Claude Vision 双模型对比<br>
-    5. 省级竞赛二等奖 — 弥补学历短板
-  </div>
-  <div class="callout callout-red">
-    <strong>🔴 硬伤</strong><br>
-    1. 实习经历全是弱动词 — 「参与」「协助参与」「协助排查」<br>
-    2. Portfolio 链接为空 — 写了「详见 Portfolio」但链接是 [待补充]<br>
-    3. 个人评价自夸痕迹重 — 「较强的自驱力」无证据支撑<br>
-    4. <strong>Python 没写进技能列表</strong> — AI 应用方向这是致命遗漏
-  </div>
-</div>
-
-<div class="card">
-  <h3>四、行业对标分析</h3>
-  <table>
-    <tr><th>对标维度</th><th>行业期望</th><th>当前状态</th><th>差距</th></tr>
-    <tr><td>项目深度</td><td>能展开讲15分钟的项目</td><td>ScreenAI 可以做到，但缺设计决策</td><td><span class="tag tag-amber">中等</span></td></tr>
-    <tr><td>量化成果</td><td>每个项目 2-3 个数字</td><td>ScreenAI 有（3s→1.5s），Skills 无数据</td><td><span class="tag tag-amber">中等</span></td></tr>
-    <tr><td>技术/技能栈</td><td>AI 应用 + 前端/全栈</td><td>覆盖度很好</td><td><span class="tag tag-green">达标</span></td></tr>
-    <tr><td>软素质体现</td><td>自驱力、快速学习、独立推进</td><td>独立开发 6+ 应用 + Skills 体系</td><td><span class="tag tag-green">达标</span></td></tr>
-    <tr><td>基础技术功底</td><td>算法/数据结构/OS 基础</td><td><strong>零体现</strong></td><td><span class="tag tag-red">差距大</span></td></tr>
-  </table>
-</div>
-
-<div class="card">
-  <h3>五、修复优先级</h3>
-  <table>
-    <tr><th>#</th><th>修复项</th><th>理由</th></tr>
-    <tr><td><span class="tag tag-red">🔴 1</span></td><td>实习经历动词全部重写</td><td>「参与/协助」→「独立完成/负责」，每 bullet 加量化成果</td></tr>
-    <tr><td><span class="tag tag-red">🔴 2</span></td><td>补充 Portfolio 链接或删除引用</td><td>空链接是信任杀手</td></tr>
-    <tr><td><span class="tag tag-red">🔴 3</span></td><td>技能列表补上 Python + 标注掌握程度</td><td>AI 方向不写 Python 等于缺半条腿</td></tr>
-    <tr><td><span class="tag tag-amber">🟠 4</span></td><td>精简个人评价</td><td>6 行压到 2 行，去形容词换具体数据</td></tr>
-    <tr><td><span class="tag tag-amber">🟠 5</span></td><td>ScreenAI 补充设计决策</td><td>加「为什么选多阶段路由而非单 Prompt」</td></tr>
-    <tr><td><span class="tag tag-amber">🟠 6</span></td><td>Skills 体系补充数据</td><td>几个 Skill？选一个能说的数字</td></tr>
-    <tr><td><span class="tag tag-blue">🟡 7</span></td><td>补充基础能力一笔</td><td>如「熟悉常用数据结构与算法」</td></tr>
-  </table>
-</div>
-
-<!-- ═══════════ MODE A: DEEP DIVE ═══════════ -->
-<div class="section-title"><span class="icon">🔍</span> 模式 A：逐句五维深挖（核心 4 条经历）</div>
-
-<!-- Deep Dive #1: ScreenAI -->
-<div class="card">
-  <h3>🔍 #1 — ScreenAI ｜ 通用屏幕识别 AI 助手</h3>
-  <p style="color:var(--muted);margin-bottom:14px;"><em>简历原文：独立开发的多模态屏幕识别工具…设计多阶段 Prompt 路由机制…将首响应时间从约 3s 降低至 1.5s。</em></p>
-
-  <div class="dimension"><h5>维度一：字面信息</h5>
-    <p>独立开发 Chrome 插件，截屏后 AI 分析并提供帮助。技术亮点：① 分场景 Prompt 路由 ② Manifest V3 service worker 状态持久化 ③ 首响应从 3s 优化到 1.5s。<br>
-    <strong>信息密度：<span class="good">高</span></strong> — 动词+技术方案+量化成果，要素完整。</p>
+  <!-- pipeline -->
+  <div class="pipe" data-scene>
+    <span class="node">🎯 行业定向</span><span class="sep">→</span>
+    <span class="node">📊 全景诊断</span><span class="sep">→</span>
+    <span class="node">🔍 五维深挖</span><span class="sep">→</span>
+    <span class="node">🗺️ 学习路线</span>
   </div>
 
-  <div class="dimension"><h5>维度二：面试官视角</h5>
-    <p>🟢 「独立开发」→ 不是跟教程；「多阶段 Prompt 路由」→ 比「调 API」高一层次；「Manifest V3 状态持久化」→ 经典痛点，有工程深度</p>
-    <p>🔴 没说用户量/使用数据；PoC 未上线效果如何验证？「直连模型 API」→ 用户自己填 Key 用的人很少</p>
-    <p>💭 <em>面试官 OS：「Prompt 路由思路是对的——但你是看了 LangChain 做的还是自己推导的？3s→1.5s 怎么测的？用什么工具？几次取平均？」</em></p>
-  </div>
-
-  <div class="dimension"><h5>维度三：考点 / 能力映射</h5>
+  <!-- profile -->
+  <div class="card" data-scene>
+    <h3>🎯 求职画像</h3>
+    <p class="origin">每次启动先定向——不同行业的面试风格，决定了追问维度和答题风格。</p>
     <table>
-      <tr><th>考察能力</th><th>权重</th><th>说明</th></tr>
-      <tr><td>AI 应用架构设计</td><td><span class="star">⭐⭐⭐</span></td><td>为什么分场景而不是一个万能 Prompt？</td></tr>
-      <tr><td>前端工程深度</td><td><span class="star">⭐⭐⭐</span></td><td>MV3 + service worker + content script 完整通信链路</td></tr>
-      <tr><td>性能优化方法论</td><td>⭐⭐</td><td>3s→1.5s 的瓶颈定位+优化手段选择</td></tr>
-      <tr><td>产品思维</td><td>⭐⭐</td><td>从用户场景出发（报错/填表/操作解释）而非技术出发</td></tr>
+      <tr><th>目标行业</th><td>互联网</td><th>目标岗位</th><td>AI 应用开发</td></tr>
+      <tr><th>目标公司</th><td>创业公司</td><th>求职阶段</th><td>实习（4 个月+，每周 5 天）</td></tr>
     </table>
-    <p style="font-size:13px;color:var(--muted);margin-top:8px;">📐 知识链路：用户截屏 → 截图压缩 → GPT-4V 场景分类 → 路由到专用 Prompt 模板 → 流式返回结果</p>
   </div>
 
-  <div class="dimension"><h5>维度四：深挖追问链</h5>
-    <div class="qa-block">
-      <div class="q">Q1（破冰层）：「Prompt 路由怎么设计的？分了几种场景？」</div>
-      <div class="a">先用轻量分类 Prompt 输出场景标签（~200 token），再路由到对应专用 Prompt。7 个场景，分类准确率约 85-90%，token 消耗 ↓40%。</div>
-    </div>
-    <div class="qa-block">
-      <div class="q">Q2（细节层）：「为什么选 content script + storage + message passing 方案？」</div>
-      <div class="a"><strong>STAR 框架：</strong><br>
-        <strong>S</strong>：独立开发 ScreenAI，初版用单一 Prompt，输出不稳定<br>
-        <strong>T</strong>：在保持响应速度的前提下提升 AI 分析准确性<br>
-        <strong>A</strong>：分析 50+ 截图样本归纳 7 个场景；设计两阶段路由；分类 Prompt 中用 few-shot<br>
-        <strong>R</strong>：分类准确率 85-90%，token ↓40%，首响应 1.5s</div>
-    </div>
-    <div class="qa-block">
-      <div class="q">Q3（边界层）：「如果出现新场景——比如用户截了数据图表——系统怎么处理？」</div>
-      <div class="a">fallback 到 general 场景兜底。长期方向：分类 Prompt 输出置信度，低置信度时反问用户；或用 embedding + 聚类自动发现新场景。</div>
-    </div>
-  </div>
+  <!-- ════════ MODE C ════════ -->
+  <div class="sec-head" data-scene-head><span class="num c">C</span><div><h2>模式 C · 简历全景诊断</h2><div class="tag-mode">逐句深挖前，先做整体体检</div></div></div>
 
-  <div class="dimension"><h5>维度五：优化建议 + 知识盲区</h5>
+  <div class="card" data-scene>
+    <h3>整体结构评分</h3>
     <table>
-      <tr><th>问题</th><th>表现</th></tr>
-      <tr><td>数据缺失</td><td>token 降低了多少？准确率从多少到多少？</td></tr>
-      <tr><td>成果模糊</td><td>PoC 已完成但没用户量/使用次数/star</td></tr>
+      <tr><th>维度</th><th>得分</th><th>说明</th></tr>
+      <tr><td>模块完整性</td><td><span class="tag t-sky">4/5</span></td><td>五模块齐全；缺独立「求职意向」；Portfolio 链接为空</td></tr>
+      <tr><td>模块顺序</td><td><span class="tag t-green">5/5</span></td><td>教育→技能→项目→实习，互联网岗最佳顺序</td></tr>
+      <tr><td>篇幅控制</td><td><span class="tag t-sky">4/5</span></td><td>单页充实；个人评价略长（6 行可压至 2-3 行）</td></tr>
+      <tr><td>视觉可读性</td><td><span class="tag t-sky">4/5</span></td><td>分节清晰；但实习用「参与」「协助」开头，3 秒扫读看不到亮点</td></tr>
     </table>
-    <p style="margin-top:12px;"><strong>✏️ 优化后：</strong><br>
-    独立开发的多模态截屏 Chrome 插件，覆盖 <strong>7 个场景</strong>。设计<strong>两阶段 Prompt 路由</strong>：轻量场景分类（~200 token）+ 专用 Prompt 模板，相比单 Prompt 方案 token 消耗 <strong>↓40%</strong>。攻克 MV3 service worker 状态持久化难题，首响应从 ~3s 降至 <strong>~1.5s（↓50%）</strong>。</p>
-    <p style="margin-top:10px;"><span class="tag tag-red">⚠️ 知识盲区</span> LangChain Router Chain / Agent 框架对比 → 可生成学习路线</p>
-  </div>
-</div>
-
-<!-- Deep Dive #2: Skills -->
-<div class="card">
-  <h3>🔍 #2 — Claude Code Skills 体系 ｜ 自研 AI 工作流封装</h3>
-  <p style="color:var(--muted);margin-bottom:14px;"><em>简历原文：基于 Anthropic Claude Code Skills 框架，自研多个垂类 AI 工作流…制定统一 SKILL.md schema…设计 Subagent 编排策略。</em></p>
-
-  <div class="dimension"><h5>维度一：字面信息</h5>
-    <p>用 Claude Code Skills 框架做了多个垂直 AI 工作流，设计了统一的 schema 规范，做了 Subagent 编排。<br>
-    <strong>信息密度：中高</strong> — 有方法论+具体产出+架构思维，但缺失数量数据。</p>
+    <div class="score"><b>17</b><span>/ 20 分</span></div>
   </div>
 
-  <div class="dimension"><h5>维度二：面试官视角</h5>
-    <p>🟢 「将个人经验沉淀为可复用、可分发的 AI 资产」→ 格局好；「统一 schema」→ 实习生做规范化设计很少见</p>
-    <p>🔴 没有数量—「多个」是几个？Skills 框架是 Claude Code 自带的—面试官会问「你做了什么独特的？」</p>
-    <p>💭 <em>面试官 OS：「这个经验在实习生里非常稀有。但我要分清楚哪些是框架自带的、哪些是她自己设计的。」</em></p>
+  <div class="card" data-scene>
+    <h3>亮点与硬伤</h3>
+    <div class="call green"><b>🟢 亮点（面试可主动引导）</b><br>
+      ① ScreenAI 含金量高 — Prompt 路由 + MV3 工程难题 + 首响应优化 50%<br>
+      ② Skills 体系展示工程化思维 — 「把 AI 工作流封装为可复用资产」<br>
+      ③ AI 应用 + 物联网交叉经验稀有 · ④ GPT-4V/Claude Vision 双模态 · ⑤ 省赛二等奖补学历</div>
+    <div class="call red"><b>🔴 硬伤（必须修复）</b><br>
+      ① 实习经历全是弱动词 — 「参与」「协助参与」「协助排查」<br>
+      ② Portfolio 链接为空 — 写了「详见 Portfolio」却是 [待补充]，信任杀手<br>
+      ③ <b>Python 没进技能列表</b> — AI 应用方向这是致命遗漏 · ④ 个人评价自夸无证据</div>
   </div>
 
-  <div class="dimension"><h5>维度三 & 四：考点映射 + 追问链</h5>
+  <div class="card" data-scene>
+    <h3>行业对标 & 修复优先级</h3>
     <table>
-      <tr><th>考察能力</th><th>权重</th></tr>
-      <tr><td>工程化/系统设计思维</td><td><span class="star">⭐⭐⭐</span></td></tr>
-      <tr><td>Agent/多 Agent 架构理解</td><td><span class="star">⭐⭐⭐</span></td></tr>
-      <tr><td>产品化思维</td><td>⭐⭐</td></tr>
+      <tr><th>对标维度</th><th>当前状态</th><th>差距</th></tr>
+      <tr><td>项目深度</td><td>ScreenAI 可展开，但缺设计决策</td><td><span class="tag t-amber">中等</span></td></tr>
+      <tr><td>量化成果</td><td>ScreenAI 有数据，Skills 体系无</td><td><span class="tag t-amber">中等</span></td></tr>
+      <tr><td>技术/技能栈</td><td>AI + 前端覆盖度好</td><td><span class="tag t-green">达标</span></td></tr>
+      <tr><td>基础技术功底</td><td>算法/数据结构零体现</td><td><span class="tag t-red">差距大</span></td></tr>
     </table>
-    <div class="qa-block" style="margin-top:14px;">
-      <div class="q">Q：「Subagent 编排具体怎么拆的？」</div>
-      <div class="a">签证 Skill 为例：信息收集 agent → 结构化提取 agent → 批判性反思 agent（检查遗漏→你有银行流水吗？）→ 终稿 agent。每一步职责单一，出错好定位。<br><br>
-      <strong>STAR：</strong>S：做 Skills 体系时发现复杂场景一个 prompt 搞不定。T：设计可复用编排模式。A：4 阶段 pipeline，每个 agent 独立 prompt + 工具权限；agent 间 JSON schema 传数据。R：签证 skill 从「我想去日本」自动追问 6 个问题后出完整材料清单；模式复用到简历深挖 skill。</div>
+    <h4>修复优先级（按紧急度）</h4>
+    <p><span class="tag t-red">🔴 1</span> 实习动词全部重写 &nbsp; <span class="tag t-red">🔴 2</span> 补 Portfolio 链接 &nbsp; <span class="tag t-red">🔴 3</span> 技能补 Python</p>
+    <p style="margin-top:6px;"><span class="tag t-amber">🟠 4</span> 精简个人评价 &nbsp; <span class="tag t-amber">🟠 5</span> ScreenAI 补设计决策 &nbsp; <span class="tag t-amber">🟠 6</span> Skills 补数据</p>
+  </div>
+
+  <!-- ════════ MODE A ════════ -->
+  <div class="sec-head" data-scene-head><span class="num a">A</span><div><h2>模式 A · 逐句五维深挖</h2><div class="tag-mode">字面信息 → 面试官视角 → 考点映射 → 追问链 → 优化</div></div></div>
+
+  <div class="card" data-scene>
+    <h3>🔍 #1 — ScreenAI ｜ 通用屏幕识别 AI 助手</h3>
+    <p class="origin">原文：独立开发的多模态屏幕识别工具…设计多阶段 Prompt 路由机制…首响应从约 3s 降至 1.5s。</p>
+
+    <div class="dim"><h5>① 字面信息</h5>
+      <p>独立开发 Chrome 插件，截屏后 AI 分析。技术亮点：分场景 Prompt 路由 + MV3 状态持久化 + 首响应 3s→1.5s。<b style="color:var(--green)">信息密度：高</b></p>
+    </div>
+    <div class="dim"><h5>② 面试官视角</h5>
+      <p>🟢 「独立开发」不是跟教程；「多阶段路由」比调 API 高一层次</p>
+      <p>🔴 没说用户量；PoC 未上线效果如何验证？</p>
+      <p>💭 <em>「Prompt 路由思路是对的——但你是看了 LangChain 做的还是自己推导的？3s→1.5s 怎么测的？」</em></p>
+    </div>
+    <div class="dim"><h5>③ 考点 / 能力映射</h5>
+      <p>AI 架构设计 <span class="star">★★★</span> · 前端工程 <span class="star">★★★</span> · 性能优化 <span class="star">★★</span> · 产品思维 <span class="star">★★</span></p>
+    </div>
+    <div class="dim"><h5>④ 深挖追问链（破冰 → 细节 → 边界）</h5>
+      <div class="qa"><div class="q">Q1 路由怎么设计的？</div><div class="a">轻量分类 Prompt（~200 token）输出场景标签 → 路由专用 Prompt。7 场景，准确率 85-90%，token ↓40%。</div></div>
+      <div class="qa"><div class="q">Q2 为什么不用单 Prompt？（STAR）</div><div class="a"><b>S</b> 初版单 Prompt 输出不稳定 · <b>T</b> 保持速度提升准确率 · <b>A</b> 分析 50+ 样本归纳 7 场景 + few-shot · <b>R</b> 准确率 85-90%，token ↓40%，首响应 1.5s</div></div>
+    </div>
+    <div class="dim"><h5>⑤ 优化 + 知识盲区</h5>
+      <div class="ba">
+        <div class="col bad"><div class="lbl">✗ 原句</div>设计多阶段 Prompt 路由机制，降低 token 消耗并提升输出准确率</div>
+        <div class="col good"><div class="lbl">✓ 优化后</div>设计<b>两阶段 Prompt 路由</b>（分类 ~200 token + 专用模板），token <b>↓40%</b>，首响应 <b>3s→1.5s（↓50%）</b></div>
+      </div>
+      <p style="margin-top:8px;"><span class="tag t-red">⚠️ 盲区</span> LangChain Router Chain / Agent 框架对比 → 可生成学习路线</p>
     </div>
   </div>
 
-  <div class="dimension"><h5>维度五：优化 + 盲区</h5>
-    <p><strong>✏️ 优化后：</strong>自研 <strong>4 个</strong>垂类 AI 工作流，设计可复用多 Agent 编排模式。制定统一 <strong>SKILL.md schema</strong>。设计 <strong>4 阶段 Subagent pipeline</strong>（信息收集→结构化提取→批判性反思→终稿生成），每个 agent 独立 prompt + 独立工具权限。</p>
-    <p style="margin-top:10px;"><span class="tag tag-red">⚠️</span> Agent 框架对比（LangGraph / CrewAI / AutoGen）→ 可生成学习路线</p>
+  <div class="card" data-scene>
+    <h3>🔍 #2 — Claude Code Skills 体系</h3>
+    <p class="origin">原文：自研多个垂类 AI 工作流…制定统一 SKILL.md schema…设计 Subagent 编排策略。</p>
+    <div class="dim"><h5>② 面试官视角</h5>
+      <p>🟢 「把经验沉淀为可复用资产」格局好；实习生做规范化设计很少见</p>
+      <p>🔴 「多个」是几个？框架是 Claude Code 自带的，你做了什么独特的？</p>
+      <p>💭 <em>「这经验在实习生里非常稀有。但我要分清哪些是框架自带、哪些是她设计的。」</em></p>
+    </div>
+    <div class="dim"><h5>④ 追问链（精选）</h5>
+      <div class="qa"><div class="q">Q Subagent 怎么拆的？</div><div class="a">签证 Skill：信息收集 → 结构化提取 → 批判性反思（你有银行流水吗？）→ 终稿。每步职责单一，出错好定位。模式复用到简历深挖 skill。</div></div>
+    </div>
+    <div class="dim"><h5>⑤ 优化 + 盲区</h5>
+      <div class="ba">
+        <div class="col bad"><div class="lbl">✗ 原句</div>自研<b>多个</b>垂类 AI 工作流，将经验沉淀为可复用资产</div>
+        <div class="col good"><div class="lbl">✓ 优化后</div>自研 <b>4 个</b>垂类工作流，设计 <b>4 阶段 Subagent pipeline</b>，每个 agent 独立 prompt + 工具权限</div>
+      </div>
+      <p style="margin-top:8px;"><span class="tag t-red">⚠️ 盲区</span> Agent 框架对比（LangGraph / CrewAI）→ 可生成学习路线</p>
+    </div>
   </div>
+
+  <div class="card" data-scene>
+    <h3>🔍 #3 — 实习经历 ｜ AI 应用与物联网开发</h3>
+    <p class="origin">原文：参与智慧停车项目…协助参与车位预测模型…协助排查线上数据同步异常。</p>
+    <div class="dim"><h5>② 面试官视角 — 最大问题</h5>
+      <p>技术广度好（AI 对话 + 物联网 + 预测 + 运维），但<b class="em-red">动词全是「参与/协助」</b>，4 个 bullet 占 3 个。</p>
+      <p>💭 <em>「这段改好了就是王牌——AI + IoT 交叉经验很少见。但现在读起来像个旁观者。」</em></p>
+    </div>
+    <div class="dim"><h5>④ 追问链</h5>
+      <div class="qa"><div class="q">Q 为什么选 Coze 不自己搭？</div><div class="a">实习仅 2 个月，Coze 现成引擎 2 周跑通。局限：拖拽工作流难做复杂多轮状态；长期会迁 LangGraph + 自建引擎。</div></div>
+    </div>
+    <div class="dim"><h5>⑤ 优化前后对比</h5>
+      <div class="ba">
+        <div class="col bad"><div class="lbl">✗ 原句</div>参与项目开发；协助参与特征处理；协助排查数据同步异常</div>
+        <div class="col good"><div class="lbl">✓ 优化后</div><b>独立搭建</b>停车智能体（3 条工作流，覆盖多停车场）；<b>完成</b>时序特征工程；<b>独立定位</b>数据同步不一致问题</div>
+      </div>
+      <p style="margin-top:8px;"><span class="tag t-red">⚠️ 盲区</span> MQTT QoS / 消息队列基础 → 可生成学习路线</p>
+    </div>
+  </div>
+
+  <div class="card" data-scene>
+    <h3>🔍 #4 — AI 应用开发技能描述</h3>
+    <p class="origin">原文：了解 RAG、Agent Workflow、Function Calling…有 GPT-4V、Claude Vision 经验。</p>
+    <div class="dim"><h5>核心问题</h5>
+      <p>覆盖三大范式，但用词保守（「了解」），技能与项目脱节，且<b class="em-red">没有 Python</b>。</p>
+      <p>💭 <em>「写了 RAG/Agent，但项目用的是 Prompt 路由和 Coze——什么关系？你写 Python 吗？」</em></p>
+    </div>
+    <div class="dim"><h5>优化前后</h5>
+      <div class="ba">
+        <div class="col bad"><div class="lbl">✗ 原句</div>了解 RAG、Agent Workflow、Function Calling 等方案</div>
+        <div class="col good"><div class="lbl">✓ 优化后</div><b>精通 Agent Workflow</b>（Subagent + Function Calling 经验），掌握 <b>RAG 架构</b>；<b>Python</b> + TypeScript + SQL</div>
+      </div>
+      <p style="margin-top:8px;"><span class="tag t-red">⚠️ 盲区</span> RAG 实操（向量库 / embedding / chunking）→ 可生成学习路线</p>
+    </div>
+  </div>
+
+  <!-- ════════ MODE B ════════ -->
+  <div class="sec-head" data-scene-head><span class="num b">B</span><div><h2>模式 B · 最短学习路线</h2><div class="tag-mode">先自评水平 → 动态生成路线，不浪费时间学已会的</div></div></div>
+
+  <div class="card" data-scene>
+    <h3>针对盲区的三条突击路线</h3>
+    <div class="routes">
+      <div class="route fatal">
+        <h3>🔴 RAG 实操</h3>
+        <div class="meta">3 天 5h · 🟢 从零开始</div>
+        <div class="step"><b>D1</b> Chunk→Embed→Search→Prompt→Generate 全流程</div>
+        <div class="step"><b>D2</b> ChromaDB + embedding + Claude 跑通 demo</div>
+        <div class="step"><b>D3</b> 答题卡：chunk size 怎么选？ChromaDB vs Pinecone？</div>
+        <div class="flash">⚡ 记：chunk size 决定检索粒度</div>
+      </div>
+      <div class="route fatal">
+        <h3>🔴 Agent 框架</h3>
+        <div class="meta">2 天 3h · 🟢 有实践不会术语</div>
+        <div class="step"><b>D1</b> 你的路由=Router Chain；pipeline=Multi-Agent</div>
+        <div class="step"><b>D2</b> 把「自己做的」翻译成「业界术语」</div>
+        <div class="flash">⚡ 读 Anthropic《Building effective agents》</div>
+      </div>
+      <div class="route imp">
+        <h3>🟠 MQTT 基础</h3>
+        <div class="meta">1.5 天 3h · 🟢 有过实战</div>
+        <div class="step"><b>D1</b> 发布订阅 / QoS 0|1|2 / Topic 通配符</div>
+        <div class="step"><b>D2</b> 3 问答：为什么 MQTT 不是 HTTP？vs Kafka？</div>
+        <div class="flash">⚡ QoS 选 1；排查先看 broker 再看消费者</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-scene>
+    <h3>📊 路线优先级总览</h3>
+    <table>
+      <tr><th>路线</th><th>时间</th><th>面试杀伤力</th></tr>
+      <tr><td>🔴 RAG 实操</td><td>3 天</td><td><span class="tag t-red">致命 · 不答直接挂</span></td></tr>
+      <tr><td>🔴 Agent 框架</td><td>2 天</td><td><span class="tag t-red">致命 · 做了说不出框架名</span></td></tr>
+      <tr><td>🟠 MQTT</td><td>1.5 天</td><td><span class="tag t-amber">重要 · 写 IoT 就被问</span></td></tr>
+    </table>
+    <hr class="hr">
+    <p><b>建议顺序：</b>Agent 框架（最快出效果）→ RAG 实操（最致命）→ MQTT（最轻松）</p>
+  </div>
+
+</div><!-- .wrap -->
+
+<div class="foot">
+  由 <b>resume-deep-dive</b> skill v2.0 生成 · Claude Code Skills · 2026<br>
+  三层递进：全景诊断 → 逐句五维深挖 → 最短学习路线
 </div>
 
-<!-- Deep Dive #3: Internship -->
-<div class="card">
-  <h3>🔍 #3 — 实习经历 ｜ AI 应用与物联网开发</h3>
-  <p style="color:var(--muted);margin-bottom:14px;"><em>简历原文：参与智慧停车数字化项目开发…基于 Coze 搭建停车业务智能体…协助参与车位状态预测模型的特征处理…协助排查线上数据同步异常。</em></p>
+<!-- ════════ Presentation stage ════════ -->
+<div id="stage"><div id="stageInner"></div></div>
+<div id="counter"></div>
+<div id="hint">← → / 空格 翻页 · Esc 退出</div>
+<div id="dots"></div>
 
-  <div class="dimension"><h5>维度一 & 二：字面信息 + 面试官视角</h5>
-    <p>技术广度好 — AI 对话 + 物联网 + 预测模型 + 运维。但<strong>动词密度极低</strong> — 4 个 bullet 中 3 个是「参与/协助」。</p>
-    <p>💭 <em>面试官 OS：「这段实习改好了就是王牌——AI 应用+物联网是很少见的交叉经验。但现在读起来像个旁观者。」</em></p>
-  </div>
-
-  <div class="dimension"><h5>追问精选</h5>
-    <div class="qa-block">
-      <div class="q">Q：「为什么选 Coze 而不是自己从零搭？」</div>
-      <div class="a">实习只有 2 个月，Coze 提供现成意图识别+知识库+工作流引擎，2 周跑通。局限：拖拽式工作流难实现复杂多轮状态管理；模型选受限于平台。如果是长期产品会迁移到 LangGraph + 自建工作流引擎。</div>
-    </div>
-    <div class="qa-block">
-      <div class="q">Q：「线上数据同步异常怎么排查的？」</div>
-      <div class="a">先看 EMQX Dashboard 确认设备在线且消息在发 → MQTT 层正常。查转发服务日志发现大量 timeout → 高峰期消息积压 → 定位到应用层瓶颈。</div>
-    </div>
-  </div>
-
-  <div class="dimension"><h5>维度五：优化前后对比</h5>
-    <div class="callout callout-red">
-      <strong>❌ 原句：</strong>「参与智慧停车数字化项目开发…协助参与车位状态预测模型的特征处理…协助排查线上数据同步异常」
-    </div>
-    <div class="callout callout-green" style="margin-top:10px;">
-      <strong>✅ 优化后：</strong><br>
-      • <strong>独立搭建停车业务智能体</strong>：基于 Coze 完成 Prompt 设计、知识库配置与 3 条工作流编排，覆盖多个停车场<br>
-      • <strong>完成车位预测模型的特征工程</strong>：处理停车时序数据，完成缺失值填充、异常值检测与特征归一化<br>
-      • <strong>排查并修复线上异常</strong>：独立定位数据同步不一致问题，通过 EMQX Dashboard + 日志分析发现消息积压瓶颈
-    </div>
-    <p style="margin-top:10px;"><span class="tag tag-red">⚠️</span> MQTT QoS 等级 / 消息队列基础 → 可生成学习路线</p>
-  </div>
+<!-- controls -->
+<div class="ctrl">
+  <button type="button" class="btn ghost" id="btnExit" style="display:none;">✕ 退出演示</button>
+  <button type="button" class="btn" id="btnPlay">▶ 进入演示模式</button>
 </div>
 
-<!-- Deep Dive #4: AI Skills -->
-<div class="card">
-  <h3>🔍 #4 — AI 应用开发技能描述</h3>
-  <p style="color:var(--muted);margin-bottom:14px;"><em>简历原文：熟悉大模型应用开发流程…了解 RAG、Agent Workflow、Function Calling…有 GPT-4V、Claude Vision 多模态经验。</em></p>
+<script>
+(function(){
+  // Build scene list: cover + each [data-scene]; section heads merge into the next scene group label
+  var coverHTML = '<div class="cover">'
+    + '<h1>简历深挖优化</h1>'
+    + '<p>把简历的每一句话，变成面试武器。</p>'
+    + '<div class="pipe">'
+    + '<span class="node">🎯 行业定向</span><span class="sep">→</span>'
+    + '<span class="node">📊 全景诊断</span><span class="sep">→</span>'
+    + '<span class="node">🔍 五维深挖</span><span class="sep">→</span>'
+    + '<span class="node">🗺️ 学习路线</span></div></div>';
 
-  <div class="dimension"><h5>核心问题</h5>
-    <p>覆盖了 AI 应用三个核心范式（RAG + Agent + Function Calling），但用词保守（「熟悉」「了解」），且<strong>技能描述和项目经历之间没有关联</strong>。最关键的是——<strong class="highlight">没有 Python</strong>。</p>
-  </div>
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-scene], [data-scene-head]'));
+  // Compose scenes: a scene-head becomes its own title slide; cards are individual slides.
+  var scenes = [{type:'cover', html: coverHTML}];
+  nodes.forEach(function(n){
+    if (n.hasAttribute('data-scene-head')) {
+      var num = n.querySelector('.num') ? n.querySelector('.num').outerHTML : '';
+      var h2 = n.querySelector('h2') ? n.querySelector('h2').textContent : '';
+      var sub = n.querySelector('.tag-mode') ? n.querySelector('.tag-mode').textContent : '';
+      scenes.push({type:'divider', html:
+        '<div class="cover"><div style="display:flex;align-items:center;gap:16px;justify-content:center;">'
+        + num + '<h1 style="font-size:clamp(28px,5vw,48px);">'+h2+'</h1></div>'
+        + '<p style="margin-top:14px;">'+sub+'</p></div>'});
+    } else {
+      // skip the hero & pipeline duplicates (cover already covers them)
+      if (n.classList.contains('hero') || n.classList.contains('pipe')) return;
+      scenes.push({type:'card', html: '<div class="card" style="box-shadow:var(--sh-lg);">'+ n.innerHTML +'</div>'});
+    }
+  });
 
-  <div class="dimension"><h5>追问精选</h5>
-    <div class="qa-block">
-      <div class="q">Q：「RAG、Agent Workflow、Function Calling——你实际用了哪些？」</div>
-      <div class="a">ScreenAI 的 Prompt 路由本质是简化版 Agent Workflow。Function Calling 在 Skills 体系中用过（签证 skill 查询实时汇率）。RAG 在研究但还没深度使用。</div>
-    </div>
-    <div class="qa-block">
-      <div class="q">Q：「RAG 和 Agent Workflow 最大的区别？」</div>
-      <div class="a">RAG 解决<strong>「模型不知道的事」</strong>—外部知识检索塞进 prompt。Agent Workflow 解决<strong>「模型不知道该怎么做」</strong>—拆成步骤按流程执行。很多场景 RAG 作为 Agent 的一个工具被调用。</div>
-    </div>
-  </div>
+  var stage = document.getElementById('stage');
+  var inner = document.getElementById('stageInner');
+  var bar = document.getElementById('bar');
+  var dots = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+  var btnPlay = document.getElementById('btnPlay');
+  var btnExit = document.getElementById('btnExit');
+  var idx = 0;
 
-  <div class="dimension"><h5>优化前后对比</h5>
-    <p>❌ <em>「了解 RAG、Agent Workflow、Function Calling 等常见 AI 应用方案」</em></p>
-    <p>✅ <strong>「精通 Agent Workflow 设计</strong>（Subagent 编排+Function Calling 经验），掌握 <strong>RAG 架构</strong>，有 <strong>GPT-4V / Claude Vision</strong> 多模态对比经验。<strong>Python</strong>（数据处理+模型调用）、TypeScript（前端+Chrome 插件）」</p>
-    <p style="margin-top:10px;"><span class="tag tag-red">⚠️</span> RAG 实操（向量数据库 / embedding / chunking）→ 可生成学习路线</p>
-  </div>
-</div>
+  // build dots
+  scenes.forEach(function(_, i){
+    var d = document.createElement('i');
+    d.addEventListener('click', function(){ go(i); });
+    dots.appendChild(d);
+  });
 
-<!-- ═══════════ MODE B: LEARNING ROUTES ═══════════ -->
-<div class="section-title"><span class="icon">🗺️</span> 模式 B：三条最短学习路线</div>
+  function render(){
+    inner.innerHTML = '<div class="scene">'+ scenes[idx].html +'</div>';
+    var sc = inner.querySelector('.scene');
+    // force reflow then show
+    void sc.offsetWidth;
+    requestAnimationFrame(function(){ sc.classList.add('show'); });
+    bar.style.width = ((idx)/(scenes.length-1)*100) + '%';
+    counter.textContent = (idx+1) + ' / ' + scenes.length;
+    Array.prototype.forEach.call(dots.children, function(d,i){ d.classList.toggle('on', i===idx); });
+  }
+  function go(i){ idx = Math.max(0, Math.min(scenes.length-1, i)); render(); }
+  function next(){ if(idx < scenes.length-1) go(idx+1); }
+  function prev(){ if(idx > 0) go(idx-1); }
 
-<div class="route-grid">
+  function enter(){
+    document.body.classList.add('presenting');
+    btnPlay.style.display = 'none';
+    btnExit.style.display = 'inline-flex';
+    idx = 0; render();
+  }
+  function exit(){
+    document.body.classList.remove('presenting');
+    btnPlay.style.display = 'inline-flex';
+    btnExit.style.display = 'none';
+  }
 
-  <div class="route-card fatal">
-    <h3>🔴 RAG 实操</h3>
-    <p style="color:var(--muted);font-size:13px;margin-bottom:10px;">自评起点：🟢 从零开始（混 🟡 概念碎片）</p>
-    <p><strong>3 天</strong> · 每天 2-3h · 入门→面试级</p>
-    <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;">
-    <p><strong>Day 1 (1.5h)</strong> 搞懂 4 个环节：Chunk → Embed → Search → Prompt → Generate</p>
-    <p><strong>Day 2 (2.5h)</strong> 动手：ChromaDB + OpenAI embedding + Claude，用自己的文档建知识库跑通</p>
-    <p><strong>Day 3 (1h)</strong> 面试语言化：3 个高频问题答题卡 + 录音练习</p>
-    <p style="margin-top:10px;font-size:13px;color:var(--red);"><strong>⚡ 极速版：</strong>RAG = 文档→向量→检索→增强Prompt→生成；记「chunk size 决定检索粒度」</p>
-  </div>
-
-  <div class="route-card fatal">
-    <h3>🔴 Agent 框架对比</h3>
-    <p style="color:var(--muted);font-size:13px;margin-bottom:10px;">自评起点：🟢 从零开始（混 🟡 有实践不会术语）</p>
-    <p><strong>2 天</strong> · 每天 2h · 入门→面试级</p>
-    <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;">
-    <p><strong>Day 1 (1.5h)</strong> 概念对齐：你的 ScreenAI 路由 = Router Chain；Skills pipeline = Multi-Agent Orchestration</p>
-    <p><strong>Day 2 (1.5h)</strong> 面试语言：把「自己做的」翻译成「业界术语」+ 3 个问答模板</p>
-    <p style="margin-top:10px;font-size:13px;color:var(--red);"><strong>⚡ 极速版：</strong>读 Anthropic "Building effective agents"（30min）；记「ScreenAI=Router Chain，Skills=Multi-Agent」</p>
-  </div>
-
-  <div class="route-card important">
-    <h3>🟠 MQTT / 消息队列</h3>
-    <p style="color:var(--muted);font-size:13px;margin-bottom:10px;">自评起点：🟢 从零开始（混 🟡 有过实战）</p>
-    <p><strong>1.5 天</strong> · 共 3h · 入门</p>
-    <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;">
-    <p><strong>Day 1 (1h)</strong> 发布订阅模型 / QoS 0|1|2 / Topic 层级 + 通配符</p>
-    <p><strong>Day 2 (30min)</strong> 3 个问答：「为什么 MQTT 不是 HTTP？」「怎么排查的？」「MQTT vs Kafka？」</p>
-    <p style="margin-top:10px;font-size:13px;color:var(--amber);"><strong>⚡ 极速版：</strong>QoS 选 1（至少一次送达）；排查先看 broker 再看消费者</p>
-  </div>
-
-</div>
-
-<!-- ═══════════ SUMMARY ═══════════ -->
-<div class="card" style="border-top:4px solid var(--purple);">
-  <h3>📊 路线优先级总览</h3>
-  <table>
-    <tr><th>路线</th><th>时间</th><th>面试杀伤力</th><th>核心价值</th></tr>
-    <tr><td>🔴 RAG 实操</td><td>3 天（5h）</td><td><span class="tag tag-red">致命 — 不答直接挂</span></td><td>从 chunk 到生成跑通一个 demo</td></tr>
-    <tr><td>🔴 Agent 框架</td><td>2 天（3h）</td><td><span class="tag tag-red">致命 — 做了说不出框架名</span></td><td>把实践翻译成业界术语</td></tr>
-    <tr><td>🟠 MQTT</td><td>1.5 天（3h）</td><td><span class="tag tag-amber">重要 — 写 IoT 就被问</span></td><td>用项目实际细节回答</td></tr>
-  </table>
-  <p style="margin-top:14px;"><strong>建议顺序：</strong>Agent 框架（最快出效果，已有实践）→ RAG 实操（最致命，必须补）→ MQTT（最轻松，半天搞定）</p>
-</div>
-
-<!-- ═══════════ FOOTER ═══════════ -->
-<div class="footer">
-  <p>由 <strong>resume-deep-dive</strong> skill v2.0 生成 · Claude Code Skills · 2026-06-10</p>
-  <p style="margin-top:4px;">三层递进：全景诊断 → 逐句五维深挖 → 最短学习路线</p>
-</div>
-
-</div><!-- .container -->
+  btnPlay.addEventListener('click', enter);
+  btnExit.addEventListener('click', exit);
+  stage.addEventListener('click', function(e){
+    // click right half = next, left quarter = prev
+    if (e.target.closest('a')) return;
+    var x = e.clientX / window.innerWidth;
+    if (x < 0.18) prev(); else next();
+  });
+  document.addEventListener('keydown', function(e){
+    if (!document.body.classList.contains('presenting')) return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+    else if (e.key === 'Escape') exit();
+  });
+})();
+</script>
 </body>
 </html>
